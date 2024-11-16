@@ -3,7 +3,7 @@
 ```mermaid
 erDiagram
     User {
-        int user_id PK
+        int id PK
         string email
         string password
         string nickname
@@ -13,7 +13,7 @@ erDiagram
         int reported_count
     }
     Report {
-        int report_id PK
+        int id PK
         string report_target_type 
         int reported_target_id FK 
         int user_id FK 
@@ -30,7 +30,7 @@ erDiagram
     }
 
     Post {
-        int post_id PK
+        int id PK
         string title
         string content
         datetime created_at
@@ -41,19 +41,8 @@ erDiagram
         %% Unique constraint: user_id, title, and content must be unique together
     }
 
-    Like {
-        int like_id PK
-        int user_id FK
-        int post_id FK
-        int comment_id FK
-        %% PRIMARY KEY (user_id, post_id)
-        %% 복합 유니크 제약
-        %% UNIQUE(user_id, post_id) : 한 유저가 동일한 게시물에 두 번 좋아요를 할 수 없도록
-        %% UNIQUE(user_id, comment_id) : 한 유저가 동일한 댓글에 두 번 좋아요를 할 수 없도록
-
-    }
-    VSBalanceVote {
-        int vote_id PK
+    BalanceVote {
+        int id PK
         string title
         string description
         datetime created_at
@@ -65,7 +54,7 @@ erDiagram
     }
 
     Comment {
-        int comment_id PK
+        int id PK
         string content
         datetime created_at
         int user_id FK
@@ -75,7 +64,7 @@ erDiagram
     }
 
     Challenge {
-        int challenge_id PK
+        int id PK
         string name
         string description
         string reward_name
@@ -83,8 +72,8 @@ erDiagram
         datetime created_at
     }
 
-    ChallengeParticipation {
-        int participation_id PK
+    ChallengeMember {
+        int id PK
         int user_id FK
         int challenge_id FK
         string status
@@ -95,13 +84,13 @@ erDiagram
     }
 
     Reward {
-        int reward_id PK
+        int id PK
         int challenge_id FK
         int user_id FK
     }
 
     Message {
-        int message_id PK
+        int id PK
         string content
         datetime sent_at
         int sender_user_id FK
@@ -110,21 +99,20 @@ erDiagram
     }
 
     Category {
-        int category_id PK
+        int id PK
         string category_name
-        string tab_name  
     }
 
 
     ChallengeImage {
-        int image_id PK
+        int id PK
         string image_url
         int user_id FK
         int challenge_id FK
     }
 
     PostImage {
-        int image_id PK
+        int id PK
         string image_url
         int post_id FK
     }
@@ -132,20 +120,19 @@ erDiagram
 
     %% Relationships
     User ||--o| Post: "creates"
-    User ||--o| VSBalanceVote: "creates"
+    User ||--o| BalanceVote: "creates"
     User ||--o| Comment: "writes"
-    User ||--o| ChallengeParticipation: "participates"
+    User ||--o| ChallengeMember: "participates"
     User ||--o| Reward: "receives"
     User ||--o| ChallengeImage: "uploads"
 
     Post ||--o| Comment: "has"
-    Post ||--o| Like: "receives"
     Post ||--o| PostImage: "has"
 
-    Comment ||--o| Like: "receives"
+
     Comment ||--o| Report: "is reported"
 
-    Challenge ||--o| ChallengeParticipation: "includes"
+    Challenge ||--o| ChallengeMember: "includes"
     Challenge ||--o| ChallengeImage: "has"
     Challenge ||--|| Reward: "gives"
 
