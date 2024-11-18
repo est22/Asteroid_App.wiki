@@ -14,8 +14,8 @@ erDiagram
     }
     Report {
         int id PK
-        string report_target_type 
-        int reported_target_id
+        string target_type 
+        int target_id
         int user_id FK 
         datetime created_at 
         string report_reason 
@@ -25,7 +25,7 @@ erDiagram
         %% user_id : ID of the user who reported
         %% created_at : Reported date/time
         %% report_reason : Reason for the report
-     %% Unique constraint: report_target_type, reported_target_id
+        %% Unique constraint: target_type, target_id
         
 
     }
@@ -37,7 +37,6 @@ erDiagram
         datetime created_at
         int category_id FK
         int user_id FK
-        string image
 
         %% Unique constraint: user_id, title, and content must be unique together
     }
@@ -55,22 +54,21 @@ erDiagram
         int id PK
         string title
         string description
-        datetime created_at
         int user_id FK
         string image1 
         string image2
         int vote1_count
         int vote2_count
+        datetime created_at
     }
 
     Comment {
         int id PK
         string content
-        datetime created_at
         int user_id FK
         int post_id FK
         int parent_comment_id FK
-        int likes
+        datetime created_at
     }
 
     Challenge {
@@ -90,7 +88,6 @@ erDiagram
         string status
         datetime start_date
         datetime end_date
-        boolean completed
         int challenge_reported_count
     }
 
@@ -99,13 +96,11 @@ erDiagram
         int challenge_id FK
         int user_id FK
         int reward_count
- 
     }
 
     Message {
         int id PK
         string content
-        datetime sent_at
         int sender_user_id FK
         int receiver_user_id FK
         boolean is_read
