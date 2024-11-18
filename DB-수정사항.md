@@ -21,7 +21,7 @@
 * `ChallengeParticipation`: completed 필드의 필요성 -> status 필드와 중복이라 삭제
 * `Rewards`, `Likes` : target_type 필드가 있는 테이블의 경우 데이터타입을 string이 아닌 char로 ('P' 이런식으로)
 * `Reports`, `Likes` : target_type, target_id를 unique로 묶기
-* 삭제 기능 : `isShow`(bool) 필드 추가
+* 삭제 기능 : `isShow`(bool) 필드 추가 (default value: true)
 * `Challenges`: `status` 필드 추가(향후 챌린지 종료나 새로운 챌린지 등 이벤트성 챌린지 고려)
 * `Posts`, `Comments`: `likeTotal` 필드 추가
 
