@@ -23,3 +23,8 @@
 * `Reports`, `Likes` : target_type, target_id를 unique로 묶기
 * 삭제 기능 : `isShow`(bool) 필드 추가
 * `Challenges`: `status` 필드 추가(향후 챌린지 종료나 새로운 챌린지 등 이벤트성 챌린지 고려)
+* `Posts`, `Comments`: `likeTotal` 필드 추가
+
+---
+마이그레이션 완료 (11.18.월)
+---
