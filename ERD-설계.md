@@ -131,7 +131,7 @@ erDiagram
     User ||--o| Post: "creates"
     User ||--o| BalanceVote: "creates"
     User ||--o| Comment: "writes"
-    User ||--o| ChallengeMember: "participates"
+    User ||--o| ChallengeParticipation: "participates"
     User ||--o| Reward: "receives"
     User ||--o| ChallengeImage: "uploads"
 
@@ -143,7 +143,7 @@ erDiagram
 
     Comment ||--o| Report: "is reported"
 
-    Challenge ||--o| ChallengeMember: "includes"
+    Challenge ||--o| ChallengeParticipation: "includes"
     Challenge ||--o| ChallengeImage: "has"
     Challenge ||--|| Reward: "gives"
 
