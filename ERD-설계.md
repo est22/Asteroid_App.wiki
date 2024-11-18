@@ -45,7 +45,6 @@ erDiagram
       int user_id FK
       string target_type 
       int target_id
-
     }
 
     BalanceVote {
