@@ -9,7 +9,6 @@ erDiagram
         string nickname
         string profile_picture
         string motto
-        datetime created_at
         int reported_count
     }
     Report {
@@ -17,13 +16,11 @@ erDiagram
         char target_type 
         int target_id
         int user_id FK 
-        datetime created_at 
         string report_reason 
 
         %% report_target_type : either 'post' or 'user'
         %% reported_target_id : ID from either User or Post table
         %% user_id : ID of the user who reported
-        %% created_at : Reported date/time
         %% report_reason : Reason for the report
         %% Unique constraint: target_type, target_id
         
@@ -80,7 +77,6 @@ erDiagram
         string description
         string reward_name
         string reward_image_url
-        datetime created_at
     }
 
     ChallengeParticipation {
