@@ -79,7 +79,7 @@ erDiagram
         datetime created_at
     }
 
-    ChallengeMember {
+    ChallengeParticipation {
         int id PK
         int user_id FK
         int challenge_id FK
