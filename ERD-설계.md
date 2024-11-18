@@ -15,7 +15,7 @@ erDiagram
     Report {
         int id PK
         string report_target_type 
-        int reported_target_id FK 
+        int reported_target_id
         int user_id FK 
         datetime created_at 
         string report_reason 
@@ -39,6 +39,13 @@ erDiagram
         string image
 
         %% Unique constraint: user_id, title, and content must be unique together
+    }
+
+    Like {
+      int user_id FK
+      string target_type 
+      int target_id
+
     }
 
     BalanceVote {
@@ -65,6 +72,7 @@ erDiagram
 
     Challenge {
         int id PK
+        int period
         string name
         string description
         string reward_name
@@ -87,6 +95,8 @@ erDiagram
         int id PK
         int challenge_id FK
         int user_id FK
+        int reward_count
+ 
     }
 
     Message {
@@ -139,7 +149,8 @@ erDiagram
     Message |o--o| User: "messages"
 
     Report |o--|| Post: "is reported from"  
-    Report |o--|| User: "is reported from"          
+    Report |o--|| User: "is reported from"
+    Report |o--|| Comment: "is reported from"          
 
     Category ||--o| Post: "categorizes"
  
