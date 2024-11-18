@@ -17,4 +17,6 @@
 수정한 테이블 (11.18.월)
 ---
 * `Rewards`: 유저가 동일한 챌린지를 재참여한 경우를 고려하여, reward_count 필드 추가
-* `Likes`: 테이블 복구..
+* `Likes`: 테이블 복구
+* `ChallengeParticipation`: completed 필드의 필요성 -> status와 중복이라 생략
+* `Rewards`, `Likes` : target_type 필드가 있는 테이블의 경우 데이터타입을 string이 아닌 char로 ('P' 이런식으로)
