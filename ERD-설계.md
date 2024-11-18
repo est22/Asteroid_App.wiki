@@ -16,7 +16,7 @@ erDiagram
         char target_type 
         int target_id
         int user_id FK 
-        tinyint report_type
+        smallint report_type
         string report_reason 
 
         %% report_target_type : either 'post' or 'user'
