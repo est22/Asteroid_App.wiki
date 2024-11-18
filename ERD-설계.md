@@ -37,6 +37,7 @@ erDiagram
         datetime created_at
         int category_id FK
         int user_id FK
+        bool isShow
 
         %% Unique constraint: user_id, title, and content must be unique together
     }
@@ -68,7 +69,7 @@ erDiagram
         int user_id FK
         int post_id FK
         int parent_comment_id FK
-        datetime created_at
+        bool isShow
     }
 
     Challenge {
