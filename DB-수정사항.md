@@ -27,7 +27,6 @@
 <img width="343" alt="image" src="https://github.com/user-attachments/assets/043bfa93-4325-4ba3-bdb4-aa38c3886608">
 
 ---
-마이그레이션 완료 (11.18.월)
+추가 수정 (11.18.월)
 ---
-
-추가 수정: 
+* `Reports`: 에서 TINYINT 타입 안먹어서 SMALLINT 타입으로 변경
