@@ -67,6 +67,7 @@ erDiagram
         string image2
         int vote1_count
         int vote2_count
+        bool isShow
         datetime created_at
     }
 
