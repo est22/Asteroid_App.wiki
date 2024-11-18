@@ -24,7 +24,11 @@
 * 삭제 기능 : `isShow`(bool) 필드 추가 (default value: true) - `Posts`, `Comments`, `BalanceVotes`
 * `Challenges`: `status` 필드 추가(향후 챌린지 종료나 새로운 챌린지 등 이벤트성 챌린지 고려)
 * `Posts`, `Comments`: `likeTotal` 필드 추가
+* `Reports`: report_type 필드 추가, 아래와 같은 형식으로 변경
+<img width="343" alt="image" src="https://github.com/user-attachments/assets/043bfa93-4325-4ba3-bdb4-aa38c3886608">
 
 ---
 마이그레이션 완료 (11.18.월)
 ---
+
+추가 수정: 
