@@ -138,6 +138,8 @@ erDiagram
     Post ||--o| Comment: "has"
     Post ||--o| PostImage: "has"
 
+    Post ||--o| Like: "gets"
+    Comment ||--o| Like: "gets"
 
     Comment ||--o| Report: "is reported"
 
