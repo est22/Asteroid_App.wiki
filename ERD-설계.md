@@ -35,6 +35,7 @@ erDiagram
         int category_id FK
         int user_id FK
         bool isShow
+        int likeTotal 
 
         %% Unique constraint: user_id, title, and content must be unique together
     }
@@ -47,6 +48,15 @@ erDiagram
      %% Unique constraint: target_type, target_id
     }
 
+    Comment {
+        int id PK
+        string content
+        int user_id FK
+        int post_id FK
+        int parent_comment_id FK
+        bool isShow
+        int likeTotal
+    }
 
     BalanceVote {
         int id PK
@@ -60,14 +70,6 @@ erDiagram
         datetime created_at
     }
 
-    Comment {
-        int id PK
-        string content
-        int user_id FK
-        int post_id FK
-        int parent_comment_id FK
-        bool isShow
-    }
 
     Challenge {
         int id PK
