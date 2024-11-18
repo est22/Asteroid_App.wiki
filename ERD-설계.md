@@ -25,6 +25,7 @@ erDiagram
         %% user_id : ID of the user who reported
         %% created_at : Reported date/time
         %% report_reason : Reason for the report
+     %% Unique constraint: report_target_type, reported_target_id
         
 
     }
@@ -42,10 +43,13 @@ erDiagram
     }
 
     Like {
+      int id PK
       int user_id FK
       string target_type 
       int target_id
+     %% Unique constraint: target_type, target_id
     }
+
 
     BalanceVote {
         int id PK
