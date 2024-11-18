@@ -14,7 +14,7 @@ erDiagram
     }
     Report {
         int id PK
-        string target_type 
+        char target_type 
         int target_id
         int user_id FK 
         datetime created_at 
@@ -45,7 +45,7 @@ erDiagram
     Like {
       int id PK
       int user_id FK
-      string target_type 
+      char target_type 
       int target_id
      %% Unique constraint: target_type, target_id
     }
@@ -76,6 +76,7 @@ erDiagram
         int id PK
         int period
         string name
+        char status
         string description
         string reward_name
         string reward_image_url
