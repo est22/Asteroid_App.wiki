@@ -7,7 +7,7 @@ erDiagram
         string email
         string password
         string nickname
-        string profile_picture
+        BLOB profile_picture
         string motto
         int reported_count
     }
