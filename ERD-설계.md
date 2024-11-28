@@ -104,6 +104,7 @@ erDiagram
         int challenge_id FK
         int user_id FK
         int reward_count
+        int credit
     }
 
     Message {
