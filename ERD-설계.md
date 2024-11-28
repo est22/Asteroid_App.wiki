@@ -10,20 +10,26 @@ erDiagram
         BLOB profile_picture
         string motto
         int reported_count
+        char(1) status
+        string device_token
     }
     Report {
         int id PK
         char target_type 
         int target_id
-        int user_id FK 
+        int target_user_id FK 
+        int reporting_user_id FK
         smallint report_type
         string report_reason 
 
-        %% report_target_type : either 'post' or 'user'
-        %% reported_target_id : ID from either User or Post table
-        %% user_id : ID of the user who reported
-        %% report_reason : Reason for the report
-        %% Unique constraint: target_type, target_id
+        
+
+        %% target_type : P(post), C(comment), U(user), L(chaLLenge)
+        %% target_user_id : ID of the user who got reported
+        %% reporting_user_id : ID of the user who reported
+        %% report_type: 0 - 9 
+        %% report_reason : Reason for the report (when the report_type is 9(others) )
+        %% Unique constraint: "target_user_id","target_type", "target_id", "report_type"
         
 
     }
