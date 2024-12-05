@@ -7,52 +7,45 @@ erDiagram
         string email
         string password
         string nickname
-        BLOB profile_picture
+        string profile_picture
         string motto
         int reported_count
         char(1) status
         string device_token
+        string apple_id
+        string kakao_id
+        string google_id
+        string naver_id
     }
-    Report {
+
+    Challenge {
         int id PK
-        char target_type 
-        int target_id
-        int target_user_id FK 
-        int reporting_user_id FK
-        smallint report_type
-        string report_reason 
-
-        
-
-        %% target_type : P(post), C(comment), U(user), L(chaLLenge)
-        %% target_user_id : ID of the user who got reported
-        %% reporting_user_id : ID of the user who reported
-        %% report_type: 0 - 9 
-        %% report_reason : Reason for the report (when the report_type is 9(others) )
-        %% Unique constraint: "target_user_id","target_type", "target_id", "report_type"
-        
-
+        int period
+        string name
+        string description
+        string reward_name
+        string reward_image_url
+        char(1) status
     }
 
     Post {
         int id PK
         string title
         string content
-        datetime created_at
+        datetime createdAt
         int category_id FK
         int user_id FK
         bool isShow
-        int likeTotal 
+        int likeTotal
 
         %% Unique constraint: user_id, title, and content must be unique together
     }
 
-    Like {
-      int id PK
-      int user_id FK
-      char target_type 
-      int target_id
-     %% Unique constraint: target_type, target_id
+    ChallengeImage {
+        int id PK
+        string image_url
+        int user_id FK
+        int challenge_id FK
     }
 
     Comment {
@@ -61,32 +54,18 @@ erDiagram
         int user_id FK
         int post_id FK
         int parent_comment_id FK
-        bool isShow
         int likeTotal
-    }
-
-    BalanceVote {
-        int id PK
-        string title
-        string description
-        int user_id FK
-        string image1 
-        string image2
-        int vote1_count
-        int vote2_count
         bool isShow
-        datetime created_at
     }
 
+    Like {
+      int id PK
+      int user_id FK
+      char(1) target_type 
+      int target_id
 
-    Challenge {
-        int id PK
-        int period
-        string name
-        char status
-        string description
-        string reward_name
-        string reward_image_url
+     %% target_type : P(post), C(comment)
+     %% Unique constraint: user_id, target_type, target_id
     }
 
     ChallengeParticipation {
@@ -99,14 +78,6 @@ erDiagram
         int challenge_reported_count
     }
 
-    Reward {
-        int id PK
-        int challenge_id FK
-        int user_id FK
-        int reward_count
-        int credit
-    }
-
     Message {
         int id PK
         string content
@@ -115,51 +86,83 @@ erDiagram
         boolean is_read
     }
 
-    Category {
-        int id PK
-        string category_name
-    }
-
-
-    ChallengeImage {
-        int id PK
-        string image_url
-        int user_id FK
-        int challenge_id FK
-    }
-
     PostImage {
         int id PK
         string image_url
         int post_id FK
     }
 
+    Report {
+        int id PK
+        char(1) target_type
+        int target_id
+        int target_user_id FK
+        int reporting_user_id FK
+        string report_reason
+        smallint report_type
+
+        %% target_type : P(post), C(comment), U(user), L(chaLLenge)
+        %% target_user_id : ID of the user who got reported
+        %% reporting_user_id : ID of the user who reported
+        %% report_type: 0 - 9 
+        %% report_reason : Reason for the report (when the report_type is 9(others) )
+        %% Unique constraint: "target_user_id","target_type", "target_id", "report_type"
+    }
+
+    Reward {
+        int id PK
+        int challenge_id FK
+        int user_id FK
+        int reward_count
+        int credit
+    }
+
+    BalanceVote {
+        int id PK
+        string title
+        string description
+        int user_id FK
+        string image1 
+        string image2
+        int vote1_count
+        int vote2_count
+        bool isShow
+    }
+
+    MessageRoom {
+        int id PK
+        int user1_id FK
+        int user2_id FK
+        datetime user1_left_at
+        datetime user2_left_at
+    }
 
     %% Relationships
+    User ||--o| Report: “reported”
+    User ||--o| Report: “target”
     User ||--o| Post: "creates"
+    User ||--o| Like: "uploads"
     User ||--o| BalanceVote: "creates"
     User ||--o| Comment: "writes"
     User ||--o| ChallengeParticipation: "participates"
     User ||--o| Reward: "receives"
     User ||--o| ChallengeImage: "uploads"
 
-    Post ||--o| Comment: "has"
-    Post ||--o| PostImage: "has"
-
-    Post ||--o| Like: "gets"
-    Comment ||--o| Like: "gets"
-
-    Comment ||--o| Report: "is reported"
-
     Challenge ||--o| ChallengeParticipation: "includes"
     Challenge ||--o| ChallengeImage: "has"
     Challenge ||--|| Reward: "gives"
 
+    ChallengeParticipation ||--|| Reward: “gets”
+
+    Post ||--o| Comment: "has"
+    Post ||--o| PostImage: "has"
+    Post ||--o| Like: "gets"
+
+    Comment ||--o| Like: "gets"
+
     Message |o--o| User: "messages"
+    MessageRoom |o--o| User: "messages"
 
-    Report |o--|| Post: "is reported from"  
     Report |o--|| User: "is reported from"
-    Report |o--|| Comment: "is reported from"          
-
-    Category ||--o| Post: "categorizes"
- 
+    Report |o--|| Post: "is reported from"
+    Report |o--|| Comment: "is reported from"
