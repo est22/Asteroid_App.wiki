@@ -138,7 +138,7 @@ erDiagram
     }
 
     %% Relationships
-    User ||--o| Report: “reported”
+    User ||--o| Report: "reported"
     User ||--o| Post: "creates"
     User ||--o| Like: "uploads"
     User ||--o| BalanceVote: "creates"
