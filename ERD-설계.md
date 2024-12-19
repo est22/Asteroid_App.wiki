@@ -151,7 +151,7 @@ erDiagram
     Challenge ||--o| ChallengeImage: "has"
     Challenge ||--|| Reward: "gives"
 
-    ChallengeParticipation ||--|| Reward: “gets”
+    ChallengeParticipation ||--|| Reward: "gets"
 
     Post ||--o| Comment: "has"
     Post ||--o| PostImage: "has"
